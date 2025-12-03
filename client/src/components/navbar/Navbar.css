@@ -1,0 +1,72 @@
+.navbar{
+    padding:  0px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: green;
+}
+
+.navbar .logo{
+    width: 200px;
+}
+
+.navbar-menu{
+    display: flex;
+    gap: 30px;
+    font-size: 18px;
+    list-style: none;
+    
+}
+
+.navbar-menu li{
+    cursor: pointer;
+}
+.navbar-right{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 18px;
+}
+
+.navbar button{
+    background: transparent;
+    color: green;
+    padding: 10px 30px;
+    border: 2px solid green;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    -ms-border-radius: 50px;
+    -o-border-radius: 50px;
+}
+
+.navbar button:hover{
+    background-color: green;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.navbar .active{
+    padding-bottom: 2px;
+    border-bottom: 2px solid green;
+}
+
+.navbar-search-icon{
+    position: relative;
+}
+
+.navbar-search-icon .dot{
+    position: absolute;
+    min-height: 10px;
+    min-width: 10px;
+    background-color: green;
+    border-radius: 5px;
+    top: -8px;
+    right: -8px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+}

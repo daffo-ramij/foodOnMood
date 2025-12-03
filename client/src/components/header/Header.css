@@ -1,0 +1,161 @@
+/* ...existing code... */
+.header{
+    width: 100%;
+    height: clamp(320px, 34vw, 620px);
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* container for animated slides */
+.header-bg{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* each slide: full cover, crossfade + slow zoom */
+.bg-slide{
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;  /* allow zoom/pan without gaps */
+  background-position: 50% 40%;
+  opacity: 0;
+  transform-origin: center;
+  will-change: opacity, transform, background-position;
+  animation-name: slideFadeZoom;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* subtle dark overlay for contrast */
+.header::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.44) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* content above animated background */
+.header-contents{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    max-width: 50%;
+    left: clamp(16px, 4vw, 48px);
+    padding: clamp(16px, 3.5vw, 48px);
+    color: #fff;
+    animation: floatSlow 8s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* keyframes for slide crossfade + zoom/pan */
+@keyframes slideFadeZoom {
+  0%   { opacity: 0; transform: scale(1); }
+  6%   { opacity: 1; transform: scale(1.03); }
+  33%  { opacity: 1; transform: scale(1.06); background-position: 46% 60%; }
+  39%  { opacity: 0; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+/* slight float for content */
+@keyframes floatSlow {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* decorative blurred shape (optional) */
+.header-decor{
+  position: absolute;
+  right: 6%;
+  top: 18%;
+  width: min(44vw, 520px);
+  height: min(44vw, 520px);
+  background: radial-gradient(closest-side, rgba(255,161,64,0.20), rgba(255,121,45,0.04) 55%, transparent 72%);
+  filter: blur(56px) saturate(120%);
+  z-index: 0;
+  pointer-events: none;
+  animation: decorFloat 10s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+/* other UI styles (titles, button) — keep from previous file */
+.header-contents h2{
+    font-size: clamp(1.6rem, 3.6vw, 3rem);
+    color: #fff;
+    margin: 0;
+    font-weight: 700;
+    text-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.header-contents p{
+    font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+    color: rgba(255,255,255,0.95);
+    margin: 0;
+    max-width: 48ch;
+    line-height: 1.6;
+}
+
+.header-contents button{
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    background: linear-gradient(90deg, #ffd166, #ff9f1c);
+    color: #111;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(255,159,28,0.18);
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.header-contents button:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(255,159,28,0.22);
+}
+
+@keyframes decorFloat {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-14px) translateX(6px) scale(1.02); opacity: 0.92; }
+  100% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+}
+
+/* stop animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bg-slide,
+  .header-decor,
+  .header-contents {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* responsive adjustments */
+@media (max-width: 920px){
+  .header-contents{ max-width: 72%; }
+}
+@media (max-width: 720px){
+  .header{
+    height: clamp(260px, 46vw, 420px);
+  }
+  .header-contents{
+    max-width: 92%;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+    padding: 5vw;
+  }
+  .header-contents h2{ font-size: clamp(1.4rem, 6vw, 2rem); }
+  .header-contents p{ font-size: 0.95rem; }
+  .header-contents button{ margin: 0 auto; }
+}
+/* ...existing code... */
