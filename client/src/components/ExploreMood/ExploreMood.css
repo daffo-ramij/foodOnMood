@@ -1,0 +1,39 @@
+.explore-mood{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.explore-mood h1{
+    color: #262626;
+    font-weight: 500;
+}
+.explore-mood-text{
+    max-width: 60%;
+    color: #808080;
+}
+
+.explore-mood-list{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+    margin: 20px 0px;
+    overflow-x: scroll;
+
+}
+
+.explore-mood-list::-webkit-scrollbar{
+    display: none;
+}   
+
+.explore-mood-list-item img{
+    width: 7.5vw;
+    min-width: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+

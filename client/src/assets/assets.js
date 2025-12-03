@@ -4,6 +4,26 @@ import header_img from './header_img.png'
 import header_img2 from './header_img2.png'
 import header_img3 from './header_img3.png'
 import search_icon from './search_icon.png'
+
+
+import mood1 from './mood1.png'
+import mood2 from './mood2.png'
+import mood3 from './mood3.png'
+import mood4 from './mood4.png'
+import mood5 from './mood5.png'
+import mood6 from './mood6.png'
+import mood7 from './mood7.jpg'
+import mood8 from './mood8.png'
+import mood9 from './mood9.png'
+import mood10 from './mood10.png'
+import mood11 from './mood11.png'
+import mood12 from './mood12.png'
+import mood13 from './mood13.png'
+import mood14 from './mood14.jpg'
+
+
+
+
 import menu_1 from './menu_1.png'
 import menu_2 from './menu_2.png'
 import menu_3 from './menu_3.png'
@@ -12,6 +32,10 @@ import menu_5 from './menu_5.png'
 import menu_6 from './menu_6.png'
 import menu_7 from './menu_7.png'
 import menu_8 from './menu_8.png'
+
+
+
+
 
 import food_1 from './food_1.png'
 import food_2 from './food_2.png'
@@ -85,6 +109,66 @@ export const assets = {
     bag_icon,
     parcel_icon
 }
+
+export const mood_list = [
+    {
+        mood_name: "怒り",
+        mood_image: mood1
+    },
+    {
+        mood_name: "スポーツ観戦",
+        mood_image: mood2
+    },
+    {
+        mood_name: "穏やか",
+        mood_image: mood3
+    },
+    {
+        mood_name: "悲しい",
+        mood_image: mood4
+    },
+    {
+        mood_name: "家族の夕食",
+        mood_image: mood5
+    },
+    {
+        mood_name: "記念日の夜",
+        mood_image: mood6
+    },
+    {
+        mood_name: "別れ",
+        mood_image: mood7
+    },
+    {
+        mood_name: "ロマンチック",
+        mood_image: mood8
+    },
+    {
+        mood_name: "誕生日",
+        mood_image: mood9
+    },
+    {
+        mood_name: "お祭り",
+        mood_image: mood10
+    },
+    {
+        mood_name: "友達と遊ぶ",
+        mood_image: mood11
+    },
+    {
+        mood_name: "映画鑑賞",
+        mood_image: mood12
+    },
+    {
+        mood_name: "ピクニック",
+        mood_image: mood13
+    },
+    {
+        mood_name: "ドライブ旅行",
+        mood_image: mood14
+    }
+]
+
 
 export const menu_list = [
     {
